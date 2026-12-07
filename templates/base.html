@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ cfg.SITE_NAME }}{% endblock %} | {{ cfg.SITE_NAME }}</title>
+<meta name="theme-color" content="#12091F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% from "_macros.html" import avatar, icon %}
+<header class="nav">
+  <div class="container nav-in">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true"></span>BinGo <b>Shop</b></a>
+    <button class="burger" aria-label="منو" aria-expanded="false" data-burger><span></span><span></span><span></span></button>
+    <nav class="links" data-links>
+      <a href="{{ url_for('index') }}" {% if request.path == '/' %}class="on"{% endif %}>خانه</a>
+      <a href="{{ url_for('shop', kind='plugin') }}" {% if '/shop/plugin' in request.path %}class="on"{% endif %}>پلاگین</a>
+      <a href="{{ url_for('shop', kind='mod') }}" {% if '/shop/mod' in request.path %}class="on"{% endif %}>ماد</a>
+      <a href="{{ url_for('shop', kind='site') }}" {% if '/shop/site' in request.path %}class="on"{% endif %}>سایت</a>
+      <a href="{{ url_for('shop', kind='bot') }}" {% if '/shop/bot' in request.path %}class="on"{% endif %}>ربات</a>
+      <a href="{{ url_for('tickets') }}" {% if request.path.startswith('/tickets') %}class="on"{% endif %}>تیکت‌ها</a>
+      {% if me_is_owner %}<a href="{{ url_for('admin') }}" class="owner-link {% if request.path.startswith('/admin') %}on{% endif %}">مدیریت</a>{% endif %}
+    </nav>
+    <div class="acct">
+      {% if me %}
+        <span class="who">{{ avatar(me, 'sm') }}<span>{{ me.username }}</span></span>
+        <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost sm" type="submit">خروج</button></form>
+      {% else %}
+        <a class="btn ghost sm" href="{{ url_for('login') }}">ورود</a>
+        <a class="btn sm" href="{{ url_for('register') }}">ثبت‌نام</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+{% with msgs = get_flashed_messages(with_categories=true) %}
+{% if msgs %}
+<div class="toasts" role="status">
+  {% for cat, m in msgs %}<div class="toast {{ cat }}">{{ m }}</div>{% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="foot">
+  <div class="container foot-in">
+    <div>
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true"></span>BinGo <b>Shop</b></a>
+      <p>پلاگین، ماد، سایت و ربات، دقیقاً مطابق نیاز شما.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://t.me/{{ cfg.TELEGRAM_ID }}" target="_blank" rel="noopener">تلگرام @{{ cfg.TELEGRAM_ID }}</a>
+      <a href="https://rubika.ir/{{ cfg.RUBIKA_ID }}" target="_blank" rel="noopener">روبیکا @{{ cfg.RUBIKA_ID }}</a>
+    </div>
+  </div>
+  <div class="container copy" dir="ltr">&copy; BinGo Development</div>
+</footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

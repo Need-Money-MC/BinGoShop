@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}ورود{% endblock %}
+{% block content %}
+<section class="auth">
+  <form method="post" class="card auth-card" data-once>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <h1>ورود به حساب</h1>
+    <p class="sub">برای ورود، ایمیل و شماره تلفنی که با آن ثبت‌نام کرده‌اید و رمز عبور را وارد کنید.</p>
+
+    <div class="field">
+      <label for="email">ایمیل</label>
+      <input id="email" name="email" type="email" class="ltr" autocomplete="email" required value="{{ form.get('email','') }}">
+    </div>
+    <div class="field">
+      <label for="phone">شماره تلفن</label>
+      <input id="phone" name="phone" type="tel" class="ltr" inputmode="tel" autocomplete="tel" required placeholder="09123456789" value="{{ form.get('phone','') }}">
+    </div>
+    <div class="field">
+      <label for="password">رمز عبور</label>
+      <div class="pass">
+        <input id="password" name="password" type="password" class="ltr" autocomplete="current-password" required>
+        <button type="button" class="eye" data-toggle-pass aria-label="نمایش رمز">نمایش</button>
+      </div>
+    </div>
+    <button class="btn lg block" type="submit">ورود</button>
+
+    <p class="forgot">رمز را فراموش کرده‌اید؟ به آیدی تلگرام
+      <a href="https://t.me/{{ cfg.TELEGRAM_ID }}" target="_blank" rel="noopener" dir="ltr">@{{ cfg.TELEGRAM_ID }}</a> پیام بدهید.</p>
+    <p class="switch">حساب ندارید؟ <a href="{{ url_for('register', next=request.args.get('next')) }}">ثبت‌نام کنید</a></p>
+  </form>
+</section>
+{% endblock %}

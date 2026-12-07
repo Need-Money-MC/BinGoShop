@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}تیکت‌ها{% endblock %}
+{% block content %}
+<section class="container pad">
+  <div class="list-head">
+    <div>
+      <h1>تیکت‌های من</h1>
+      <p class="sub">همه‌ی تیکت‌های شما و وضعیت هرکدام. بعد از پاسخ پشتیبانی، اگر {{ cfg.AUTO_CLOSE_HOURS|fa }} ساعت جوابی ندهید تیکت خودکار بسته می‌شود.</p>
+    </div>
+    <a class="btn" href="{{ url_for('ticket_new') }}">تیکت جدید</a>
+  </div>
+
+  <div class="tabs">
+    <a href="{{ url_for('tickets') }}" class="{{ 'on' if not status }}">همه <em>{{ total|fa }}</em></a>
+    {% for key, label in STATUS.items() %}
+    <a href="{{ url_for('tickets', status=key) }}" class="{{ 'on' if status == key }}">{{ label }} <em>{{ counts.get(key, 0)|fa }}</em></a>
+    {% endfor %}
+  </div>
+
+  {% if rows %}
+  <div class="tlist">
+    {% for t in rows %}
+    <a class="trow" href="{{ url_for('ticket_view', tid=t.id) }}">
+      <span class="tno">#{{ t.id|fa }}</span>
+      <span class="tsub"><strong>{{ t.subject }}</strong><small>{{ CATEGORIES.get(t.category, t.category) }}</small></span>
+      <span class="tdate">{{ t.updated_at|jdate }}</span>
+      <span class="badge {{ t.status }}">{{ STATUS[t.status] }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty card">
+    <h3>هنوز تیکتی ندارید</h3>
+    <p>برای سفارش یا پرسیدن سؤال، یک تیکت جدید باز کنید.</p>
+    <a class="btn" href="{{ url_for('ticket_new') }}">باز کردن تیکت</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

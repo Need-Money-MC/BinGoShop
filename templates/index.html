@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}BinGo Development{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="voxels" aria-hidden="true">
+    <i style="--s:46px;top:12%;inset-inline-start:6%;animation-delay:-1s"></i>
+    <i style="--s:26px;top:68%;inset-inline-start:14%;animation-delay:-3s"></i>
+    <i style="--s:64px;top:80%;inset-inline-start:46%;animation-delay:-5s"></i>
+    <i style="--s:34px;top:10%;inset-inline-start:52%;animation-delay:-2s"></i>
+    <i style="--s:20px;top:44%;inset-inline-end:4%;animation-delay:-4s"></i>
+  </div>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1 class="hero-title" dir="ltr">BinGo<br>Development</h1>
+      <p class="hero-tag">ایده‌های شما، نرم‌افزارهای قدرتمند ما</p>
+      <p class="hero-lead">به BinGo Development خوش آمدید! ما پلاگین‌های اختصاصی ماینکرفت می‌نویسیم، وب‌سایت طراحی می‌کنیم و ربات‌ها و سیستم‌های هوشمند می‌سازیم؛ هر پروژه از صفر و دقیقاً مطابق نیاز شما.</p>
+      <p class="hero-lead">هدف ما ارائه‌ی راهکارهایی حرفه‌ای، بهینه و متناسب با نیازهای شماست.</p>
+      <div class="hero-cta">
+        <a class="btn lg" href="{{ url_for('shop', kind='plugin') }}">سفارش پروژه</a>
+        <a class="btn ghost lg" href="#contact">ارتباط با من</a>
+      </div>
+    </div>
+    <div class="code-win" dir="ltr" aria-hidden="true">
+      <div class="code-bar"><i></i><i></i><i></i><span>BinGoPlugin.java</span></div>
+      <pre class="code" data-typed></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <h2>مستقیم با من در ارتباط باشید</h2>
+      <p>روی هر کدام بزنید تا مستقیم داخل برنامه باز شود.</p>
+    </div>
+    <div class="contacts reveal">
+      <a class="contact" href="https://rubika.ir/{{ cfg.RUBIKA_ID }}" target="_blank" rel="noopener">
+        <span class="c-ico">{{ icon('rubika') }}</span>
+        <span class="c-body"><strong>روبیکا</strong><span dir="ltr">@{{ cfg.RUBIKA_ID }}</span></span>
+      </a>
+      <a class="contact" href="https://t.me/{{ cfg.TELEGRAM_ID }}" target="_blank" rel="noopener">
+        <span class="c-ico">{{ icon('telegram') }}</span>
+        <span class="c-body"><strong>تلگرام</strong><span dir="ltr">@{{ cfg.TELEGRAM_ID }}</span></span>
+      </a>
+      <a class="contact" href="{{ discord_href }}" target="_blank" rel="noopener" data-copy="{{ cfg.DISCORD_ID }}">
+        <span class="c-ico">{{ icon('discord') }}</span>
+        <span class="c-body"><strong>دیسکورد</strong><span dir="ltr">@{{ cfg.DISCORD_ID }}</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="container">
+    <div class="sec-head">
+      <h2>چه چیزی بسازیم؟</h2>
+      <p>یکی را انتخاب کنید، فرم را پر کنید و تیکت سفارش‌تان خودکار باز می‌شود.</p>
+    </div>
+    <div class="shop-grid">
+      <a class="shop-card reveal" href="{{ url_for('shop', kind='plugin') }}">
+        <span class="s-ico">{{ icon('plugin') }}</span>
+        <h3>پلاگین ماینکرفت</h3>
+        <p>Paper، Spigot، Folia، Purpur، BungeeCord و Velocity؛ از ورژن ۱.۸ تا ۲۶.۲.</p>
+      </a>
+      <a class="shop-card reveal" href="{{ url_for('shop', kind='mod') }}">
+        <span class="s-ico">{{ icon('mod') }}</span>
+        <h3>ماد ماینکرفت</h3>
+        <p>ساخت ماد اختصاصی برای Fabric، Forge، NeoForge و بقیه‌ی لودرها.</p>
+      </a>
+      <a class="shop-card reveal" href="{{ url_for('shop', kind='site') }}">
+        <span class="s-ico">{{ icon('site') }}</span>
+        <h3>طراحی سایت</h3>
+        <p>فروشگاه، سایت بازی، سایت سرور و صفحه‌ی شخصی؛ ساده یا انیمیشن‌دار.</p>
+      </a>
+      <a class="shop-card reveal" href="{{ url_for('shop', kind='bot') }}">
+        <span class="s-ico">{{ icon('bot') }}</span>
+        <h3>ربات تلگرام / روبیکا</h3>
+        <p>ربات با Python، همراه با امکان اجرای ربات روی سرور ما.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <h2>خدمات ما</h2>
+      <p>هر چیزی که یک پروژه‌ی ماینکرفتی یا وب‌محور به آن نیاز دارد، در یک جا.</p>
+    </div>
+    <div class="services">
+      <article class="service reveal">
+        <span class="s-ico">{{ icon('plugin') }}</span>
+        <div><h3>توسعه پلاگین‌های اختصاصی Minecraft</h3>
+        <p>سیستم‌هایی که فقط برای سرور شما نوشته می‌شوند: اقتصاد، فروشگاه، مینی‌گیم، منو و GUI و هر ایده‌ای که پلاگین آماده‌اش وجود ندارد.</p></div>
+      </article>
+      <article class="service reveal">
+        <span class="s-ico">{{ icon('code') }}</span>
+        <div><h3>برنامه‌نویسی پلاگین‌های Paper و Spigot</h3>
+        <p>کد تمیز و سازگار با Paper، Spigot و فورک‌هایشان؛ مناسب سرورهای کوچک تا شبکه‌های بزرگ.</p></div>
+      </article>
+      <article class="service reveal">
+        <span class="s-ico">{{ icon('site') }}</span>
+        <div><h3>طراحی و توسعه وب‌سایت</h3>
+        <p>از فروشگاه و سایت سرور تا صفحه‌ی شخصی؛ ریسپانسیو، سریع و با ظاهری که هویت برند شما را نشان می‌دهد.</p></div>
+      </article>
+      <article class="service reveal">
+        <span class="s-ico">{{ icon('bot') }}</span>
+        <div><h3>ساخت ربات و ابزارهای اتوماسیون با Python</h3>
+        <p>ربات تلگرام و روبیکا، پنل‌های خودکار و ابزارهایی که کارهای تکراری را از دوش شما برمی‌دارند.</p></div>
+      </article>
+      <article class="service reveal">
+        <span class="s-ico">{{ icon('wrench') }}</span>
+        <div><h3>توسعه سیستم‌های اختصاصی و رفع باگ</h3>
+        <p>سیستم سفارشی بر اساس نیاز شما، یا پیدا کردن و رفع باگ پلاگین‌ها و پروژه‌های موجود.</p></div>
+      </article>
+      <article class="service reveal">
+        <span class="s-ico">{{ icon('gear') }}</span>
+        <div><h3>بهینه‌سازی و کانفیگ سرورهای Minecraft</h3>
+        <p>کاهش لگ، تنظیم Paper و Purpur و Folia و کانفیگ پلاگین‌ها برای پایداری و TPS بالاتر.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="container why">
+    <div class="sec-head left">
+      <h2>چرا BinGo Development؟</h2>
+      <p>چون با خود توسعه‌دهنده حرف می‌زنید، نه با یک واسطه.</p>
+    </div>
+    <ul class="why-list">
+      <li class="reveal"><span>{{ icon('check') }}</span><div><strong>کدنویسی اختصاصی و متناسب با نیاز شما</strong><p>هر پروژه از ابتدا و برای شما نوشته می‌شود، نه یک قالب آماده.</p></div></li>
+      <li class="reveal"><span>{{ icon('bolt') }}</span><div><strong>کیفیت و بهینه‌سازی در توسعه</strong><p>مصرف منابع کم و عملکرد پایدار، حتی وقتی سرور شلوغ می‌شود.</p></div></li>
+      <li class="reveal"><span>{{ icon('user') }}</span><div><strong>ارتباط مستقیم با توسعه‌دهنده</strong><p>سؤال و درخواست‌تان را مستقیم به کسی می‌گویید که کد را می‌نویسد.</p></div></li>
+      <li class="reveal"><span>{{ icon('shield') }}</span><div><strong>تعهد به کیفیت پروژه</strong><p>پروژه تا زمانی که درست و کامل کار کند پیگیری می‌شود.</p></div></li>
+      <li class="reveal"><span>{{ icon('code') }}</span><div><strong>راهکارهای مدرن و کاربردی</strong><p>از ابزارها و روش‌های به‌روز استفاده می‌کنیم تا پروژه‌ی شما قدیمی نشود.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>پروژه‌ی خود را به ما بسپارید</h2>
+      <p>ایده‌ای دارید یا به یک سیستم اختصاصی نیاز دارید؟ با BinGo Development همراه شوید تا ایده‌ی شما را به واقعیت تبدیل کنیم.</p>
+      <div class="hero-cta">
+        {% if me %}
+          <a class="btn lg" href="{{ url_for('ticket_new') }}">باز کردن تیکت</a>
+        {% else %}
+          <a class="btn lg" href="{{ url_for('register') }}">ساخت حساب و شروع</a>
+          <a class="btn ghost lg" href="{{ url_for('login') }}">ورود</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

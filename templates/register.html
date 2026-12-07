@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_macros.html" import err %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block content %}
+<section class="auth">
+  <form method="post" enctype="multipart/form-data" class="card auth-card wide" data-once>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <h1>ساخت حساب</h1>
+    <p class="sub">اطلاعات زیر را وارد کنید. ایمیل شما بررسی می‌شود و رمز باید قوی باشد.</p>
+
+    <div class="avatar-pick">
+      <label class="avatar-drop">
+        <input type="file" name="avatar" accept="image/png,image/jpeg" data-avatar>
+        <img alt="" data-avatar-img hidden>
+        <span data-avatar-ph>+</span>
+      </label>
+      <div>
+        <strong>عکس پروفایل <small>(اختیاری)</small></strong>
+        <p class="hint">PNG یا JPG، حداکثر {{ cfg.AVATAR_MAX_MB|fa }} مگابایت</p>
+        {{ err(errors.avatar) }}
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="phone">شماره تلفن</label>
+        <input id="phone" name="phone" type="tel" class="ltr" inputmode="tel" required placeholder="09123456789" value="{{ form.get('phone','') }}">
+        {{ err(errors.phone) }}
+      </div>
+      <div class="field">
+        <label for="email">ایمیل</label>
+        <input id="email" name="email" type="email" class="ltr" required value="{{ form.get('email','') }}">
+        {{ err(errors.email) }}
+      </div>
+    </div>
+    <div class="field">
+      <label for="username">نام کاربری (نمایش در سایت)</label>
+      <input id="username" name="username" class="ltr" required minlength="3" maxlength="20" autocomplete="username" value="{{ form.get('username','') }}">
+      {{ err(errors.username) }}
+    </div>
+    <div class="field">
+      <label for="password">رمز عبور</label>
+      <div class="pass">
+        <input id="password" name="password" type="password" class="ltr" required autocomplete="new-password" data-strength>
+        <button type="button" class="eye" data-toggle-pass aria-label="نمایش رمز">نمایش</button>
+      </div>
+      <div class="meter" aria-hidden="true"><i data-meter></i></div>
+      <ul class="rules" data-rules>
+        <li data-rule="len">حداقل ۸ کاراکتر</li>
+        <li data-rule="lower">حرف کوچک</li>
+        <li data-rule="upper">حرف بزرگ</li>
+        <li data-rule="digit">عدد</li>
+        <li data-rule="symbol">نماد (! @ # $)</li>
+      </ul>
+      {{ err(errors.password) }}
+    </div>
+    <div class="field">
+      <label for="password2">تکرار رمز عبور</label>
+      <input id="password2" name="password2" type="password" class="ltr" required autocomplete="new-password">
+      {{ err(errors.password2) }}
+    </div>
+    <button class="btn lg block" type="submit">ثبت‌نام</button>
+    <p class="switch">حساب دارید؟ <a href="{{ url_for('login', next=request.args.get('next')) }}">وارد شوید</a></p>
+  </form>
+</section>
+{% endblock %}

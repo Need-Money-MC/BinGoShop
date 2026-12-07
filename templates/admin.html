@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}مدیریت تیکت‌ها{% endblock %}
+{% block content %}
+<section class="container pad">
+  <div class="list-head">
+    <div>
+      <h1>مدیریت تیکت‌ها</h1>
+      <p class="sub">همه‌ی تیکت‌ها؛ تیکت‌های در انتظار پاسخ بالای لیست هستند.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>{{ total|fa }}</strong><span>کل تیکت‌ها</span></div>
+    <div class="stat waiting"><strong>{{ counts.get('waiting', 0)|fa }}</strong><span>در انتظار پاسخ</span></div>
+    <div class="stat answered"><strong>{{ counts.get('answered', 0)|fa }}</strong><span>پاسخ داده شده</span></div>
+    <div class="stat closed"><strong>{{ counts.get('closed', 0)|fa }}</strong><span>بسته شده</span></div>
+    <div class="stat"><strong>{{ users|fa }}</strong><span>کاربران</span></div>
+  </div>
+
+  <form class="search" method="get">
+    <input name="q" value="{{ q }}" placeholder="شماره تیکت، نام کاربری یا موضوع" aria-label="جستجو">
+    {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+    <button class="btn" type="submit">جستجو</button>
+  </form>
+
+  <div class="tabs">
+    <a href="{{ url_for('admin', q=q) }}" class="{{ 'on' if not status }}">همه</a>
+    {% for key, label in STATUS.items() %}
+    <a href="{{ url_for('admin', status=key, q=q) }}" class="{{ 'on' if status == key }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  {% if rows %}
+  <div class="tlist">
+    {% for t in rows %}
+    <a class="trow admin" href="{{ url_for('ticket_view', tid=t.id) }}">
+      <span class="tno">#{{ t.id|fa }}</span>
+      <span class="tsub"><strong>{{ t.subject }}</strong><small>{{ t.username }} · {{ CATEGORIES.get(t.category, t.category) }}</small></span>
+      <span class="tdate">{{ t.updated_at|jdate }}</span>
+      <span class="badge {{ t.status }}">{{ STATUS[t.status] }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty card"><h3>تیکتی پیدا نشد</h3></div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "_macros.html" import err, icon, avatar %}
+{% block title %}تیکت #{{ t.id|fa }}{% endblock %}
+{% block content %}
+<section class="container pad">
+  <a class="back" href="{{ url_for('admin') if viewer_is_staff else url_for('tickets') }}">بازگشت به لیست تیکت‌ها</a>
+
+  <div class="card t-head">
+    <div>
+      <span class="tno">#{{ t.id|fa }}</span>
+      <h1>{{ t.subject }}</h1>
+      <p class="sub">{{ CATEGORIES.get(t.category, t.category) }} · ثبت‌شده در {{ t.created_at|jdate }}</p>
+    </div>
+    <span class="badge {{ t.status }}">{{ STATUS[t.status] }}</span>
+  </div>
+
+  <div class="t-grid">
+    <div class="thread">
+      {% for m in msgs %}
+        {% if m.is_staff == 2 %}
+          <div class="sys">{{ m.body }} <time>{{ m.created_at|jdate }}</time></div>
+        {% else %}
+          <article class="msg {{ 'staff' if m.is_staff else 'user' }}">
+            {{ avatar(m, 'sm') }}
+            <div class="bubble">
+              <header>
+                <strong>{{ m.username or 'کاربر' }}</strong>
+                {% if m.is_staff %}<span class="tag">پشتیبانی</span>{% endif %}
+                <time>{{ m.created_at|jdate }}</time>
+              </header>
+              {% if m.body %}<p>{{ m.body|nl2br }}</p>{% endif %}
+              {% if m.file_path %}
+              <a class="file" href="{{ url_for('download', mid=m.id) }}">{{ icon('clip') }}<span dir="ltr">{{ m.file_name }}</span></a>
+              {% endif %}
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+
+      <div id="end"></div>
+
+      {% if t.status == 'closed' %}
+        <div class="closed-note card">
+          <p>این تیکت بسته شده است.</p>
+          <form method="post" action="{{ url_for('ticket_status', tid=t.id) }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="reopen">
+            <button class="btn" type="submit">باز کردن دوباره</button>
+          </form>
+        </div>
+      {% else %}
+        <form method="post" enctype="multipart/form-data" class="card reply" data-once>
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <label for="body">{{ 'پاسخ پشتیبانی' if viewer_is_staff else 'پاسخ شما' }}</label>
+          <textarea id="body" name="body" rows="4" maxlength="5000" required></textarea>
+          {{ err(error) }}
+          <div class="reply-bar">
+            <label class="drop sm"><input type="file" name="file" data-file>{{ icon('clip') }}<span data-file-label>پیوست فایل</span></label>
+            <button class="btn" type="submit">ارسال</button>
+          </div>
+        </form>
+      {% endif %}
+    </div>
+
+    <aside class="side">
+      {% if meta %}
+      <div class="card">
+        <h3>مشخصات سفارش</h3>
+        <dl class="meta">
+          {% for k, v in meta %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+        </dl>
+      </div>
+      {% endif %}
+
+      {% if viewer_is_staff %}
+      <div class="card">
+        <h3>اطلاعات مشتری</h3>
+        <dl class="meta">
+          <dt>نام کاربری</dt><dd>{{ t.username }}</dd>
+          <dt>ایمیل</dt><dd dir="ltr">{{ t.email }}</dd>
+          <dt>شماره تلفن</dt><dd dir="ltr">{{ t.phone }}</dd>
+        </dl>
+      </div>
+      {% endif %}
+
+      {% if t.status != 'closed' %}
+      <form method="post" action="{{ url_for('ticket_status', tid=t.id) }}" onsubmit="return confirm('تیکت بسته شود؟')">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="close">
+        <button class="btn ghost block" type="submit">بستن تیکت</button>
+      </form>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}
